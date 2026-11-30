@@ -100,7 +100,8 @@ Singleton {
 
     // Bar geometry
     readonly property int barHeight: 38
-    readonly property int barGap: 8        // distance from screen edges
+    readonly property int barGap: 8        // distance from the side edges
+    readonly property int barTop: 4        // distance from the top edge
     readonly property int radius: barHeight / 2
     readonly property int chipHeight: 26
 

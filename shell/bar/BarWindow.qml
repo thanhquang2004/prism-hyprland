@@ -21,7 +21,7 @@ PanelWindow {
     readonly property bool hidden: monitor?.activeWorkspace?.hasFullscreen ?? false
 
     anchors { top: true; left: true; right: true }
-    implicitHeight: Theme.barGap + Theme.barHeight
+    implicitHeight: Theme.barTop + Theme.barHeight
     exclusiveZone: hidden ? 0 : implicitHeight
     color: "transparent"
 
@@ -35,7 +35,7 @@ PanelWindow {
         x: Theme.barGap + 2
         width: parent.width - 2 * x
         height: Theme.barHeight
-        y: win.hidden ? -height - 4 : Theme.barGap
+        y: win.hidden ? -height - 4 : Theme.barTop
         opacity: win.hidden ? 0 : 1
         Behavior on y { NumberAnimation { duration: Theme.animSlow; easing.type: Easing.OutCubic } }
         Behavior on opacity { NumberAnimation { duration: Theme.animMed } }
