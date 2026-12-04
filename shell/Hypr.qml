@@ -77,6 +77,30 @@ Singleton {
     function refresh() { snapshot.running = true; }
     Component.onCompleted: refresh()
 
+    // Focus glow: the focused window's border and shadow follow the wallpaper
+    // accent; unfocused windows keep a faint border and a neutral shadow.
+    readonly property color glowA: Qt.hsla(Theme.wallTone.hslHue, Math.min(Math.max(Theme.wallTone.hslSaturation, 0.6), 0.85), 0.68, 1)
+    readonly property color glowB: Qt.hsla((Theme.wallTone.hslHue + 0.1) % 1, Math.min(Math.max(Theme.wallTone.hslSaturation, 0.6), 0.85), 0.74, 1)
+    function hex(c, alpha) { return "rgba(" + c.toString().slice(1) + alpha + ")"; }
+
+    function applyGlow() {
+        const a = hex(glowA, "ff"), b = hex(glowB, "ff"), shadow = hex(glowA, "66");
+        if (Hyprland.usingLua) {
+            Quickshell.execDetached(["hyprctl", "eval",
+                "hl.config({ general = { col = { active_border = { colors = { \"" + a + "\", \"" + b + "\" }, angle = 45 } } }, "
+                + "decoration = { shadow = { color = \"" + shadow + "\" } } })"]);
+        } else {
+            Quickshell.execDetached(["hyprctl", "keyword", "general:col.active_border", a + " " + b + " 45deg"]);
+            Quickshell.execDetached(["hyprctl", "keyword", "decoration:shadow:color", shadow]);
+        }
+    }
+    onGlowAChanged: glowApply.restart()
+    Timer { id: glowApply; interval: 300; onTriggered: root.applyGlow() }
+    Connections {
+        target: Hyprland
+        function onRawEvent(event) { if (event.name === "configreloaded") glowApply.restart(); }
+    }
+
     // Keybinds use these (they replace the old JaKooLit ChangeBlur /
     // ChangeLayout / GameMode scripts)
     IpcHandler {

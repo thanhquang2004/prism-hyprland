@@ -65,9 +65,11 @@ hl.config({
         gaps_out = 6,
         resize_on_border = true,
         layout = "dwindle",
+        -- Focus is shown by a glowing border, never by fading other windows.
+        -- Prism repaints both in the wallpaper accent (shell/Hypr.qml).
         col = {
-            active_border = "rgb(F67C8B)",
-            inactive_border = "rgb(525974)",
+            active_border = { colors = { "rgba(F67C8Bff)", "rgba(C9A0FFff)" }, angle = 45 },
+            inactive_border = "rgba(52597455)",
         },
     },
     decoration = {
@@ -80,10 +82,10 @@ hl.config({
         dim_special = 0.8,
         shadow = {
             enabled = true,
-            range = 3,
-            render_power = 1,
-            color = "rgb(F67C8B)",
-            color_inactive = "rgb(525974)",
+            range = 14,
+            render_power = 3,
+            color = "rgba(F67C8B66)",
+            color_inactive = "rgba(00000044)",
         },
         blur = {
             enabled = true,
@@ -200,7 +202,8 @@ hl.animation({ leaf = "windowsIn",     enabled = true, speed = 5,   bezier = "wi
 hl.animation({ leaf = "windowsOut",    enabled = true, speed = 3,   bezier = "smoothOut", style = "slide" })
 hl.animation({ leaf = "windowsMove",   enabled = true, speed = 5,   bezier = "wind",      style = "slide" })
 hl.animation({ leaf = "border",        enabled = true, speed = 1,   bezier = "liner" })
-hl.animation({ leaf = "borderangle",   enabled = true, speed = 100, bezier = "liner",     style = "loop" })
+-- No borderangle loop: a spinning gradient redraws every window each frame
+hl.animation({ leaf = "borderangle",   enabled = false })
 hl.animation({ leaf = "fade",          enabled = true, speed = 3,   bezier = "smoothOut" })
 hl.animation({ leaf = "workspaces",    enabled = true, speed = 5,   bezier = "overshot" })
 hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 5,   bezier = "winIn",     style = "slide" })
