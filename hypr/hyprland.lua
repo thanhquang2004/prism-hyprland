@@ -108,7 +108,6 @@ hl.config({
     },
     dwindle = {
         preserve_split = true,
-        special_scale_factor = 0.8,
     },
     master = {
         new_status = "master",
@@ -229,6 +228,9 @@ hl.window_rule({
     workspace = "special:dropterm silent",
 })
 hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 4, bezier = "wind", style = "slidevert" })
+-- Special workspaces show their tiles inset from the screen edges, about
+-- 80% of the screen (replaces the deprecated dwindle.special_scale_factor)
+hl.workspace_rule({ workspace = "s[true]", gaps_out = { top = 100, right = 160, bottom = 100, left = 160 } })
 
 ---------------------------------------------------------------- Prism layers
 
