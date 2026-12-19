@@ -30,7 +30,7 @@ sudo pacman -S --needed --noconfirm power-profiles-daemon inotify-tools
 
 # Keep amdgpu panel power saving (ABM) out of the profiles, if this ppd can
 exec_line=$(grep -m1 '^ExecStart=' /usr/lib/systemd/system/power-profiles-daemon.service | cut -d= -f2-)
-if "${exec_line%% *}" --help 2>&1 | grep -q -- --block-action; then
+if "${exec_line%% *}" --help-all 2>&1 | grep -q -- --block-action; then
     sudo mkdir -p "$(dirname "$PPD_DROPIN")"
     printf '[Service]\nExecStart=\nExecStart=%s --block-action=amdgpu_panel_power\n' "$exec_line" | sudo tee "$PPD_DROPIN" >/dev/null
 fi
