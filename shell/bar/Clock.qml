@@ -17,11 +17,11 @@ Row {
     spacing: 10
 
     HoverHandler { id: hover }
-    SystemClock { id: clock; precision: SystemClock.Seconds }
+    SystemClock { id: clock; precision: Saver.on ? SystemClock.Minutes : SystemClock.Seconds }
 
     Waveform {
         visible: root.playing
-        playing: root.playing
+        playing: root.playing && !Saver.on
         anchors.verticalCenter: parent.verticalCenter
     }
 
@@ -37,7 +37,8 @@ Row {
 
     Text {
         anchors.verticalCenter: parent.verticalCenter
-        text: Qt.formatDateTime(clock.date, hover.hovered ? "ddd, MMM d  ·  HH:mm:ss" : "HH:mm:ss")
+        readonly property string time: Saver.on ? "HH:mm" : "HH:mm:ss"
+        text: Qt.formatDateTime(clock.date, hover.hovered ? "ddd, MMM d  ·  " + time : time)
         color: Theme.text
         font { family: Theme.font; pixelSize: 14; styleName: "SemiBold"; features: { "tnum": 1 } }
     }

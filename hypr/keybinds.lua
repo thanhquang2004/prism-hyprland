@@ -33,6 +33,7 @@ hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd("rofi -show window"), { descri
 hl.bind(mainMod .. " + ALT + O", hl.dsp.exec_cmd("quickshell ipc -p ~/.config/prism/shell call hypr toggleBlur"), { description = "toggle blur" })
 hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd("quickshell ipc -p ~/.config/prism/shell call hypr toggleGameMode"), { description = "toggle game mode" })
 hl.bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd("quickshell ipc -p ~/.config/prism/shell call hypr toggleLayout"), { description = "toggle master/dwindle layout" })
+hl.bind(mainMod .. " + ALT + B", hl.dsp.exec_cmd("quickshell ipc -p ~/.config/prism/shell call saver cycle"), { description = "battery saver: off / balanced / max" })
 hl.bind(mainMod .. " + ALT + V", hl.dsp.exec_cmd(scripts .. "/ClipManager.sh"), { description = "clipboard manager" })
 hl.bind(mainMod .. " + CTRL + R", hl.dsp.exec_cmd(scripts .. "/RofiThemeSelector.sh"), { description = "rofi theme selector" })
 hl.bind(mainMod .. " + CTRL + SHIFT + R", hl.dsp.exec_cmd("pkill rofi || true && " .. scripts .. "/RofiThemeSelector-modified.sh"), { description = "rofi theme selector (modified)" })

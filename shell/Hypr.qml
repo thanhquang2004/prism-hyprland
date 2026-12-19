@@ -31,7 +31,7 @@ Singleton {
             Quickshell.execDetached(["hyprctl", "keyword", path, String(value)]);
     }
 
-    function setBlur(on) { blur = on; set("decoration:blur:enabled", on); }
+    function setBlur(on) { blur = on; if (!Saver.on) set("decoration:blur:enabled", on); }
     function setLayout(name) { layout = name; set("general:layout", name); }
 
     // Game mode: strip animations, blur, shadows, gaps and rounding; remember
@@ -52,6 +52,7 @@ Singleton {
             for (const k in gameOptions) set(k, gameOptions[k]);
         } else {
             for (const k in saved) set(k, saved[k]);
+            Saver.applyCompositor();
         }
     }
 
@@ -64,11 +65,12 @@ Singleton {
                 const [key, json] = line.split("\t");
                 try {
                     const o = JSON.parse(json);
-                    let v = o.int ?? o.float ?? o.str ?? o.custom;
+                    let v = o.int ?? o.float ?? o.bool ?? o.str ?? o.css ?? o.custom;   // 0.57: bool, css
                     if (key.endsWith("gaps_in") || key.endsWith("gaps_out"))
                         v = parseInt(String(v).trim().split(/\s+/)[0]) || 0;   // "5 5 5 5" -> 5
                     if (key === "general:layout") { root.layout = v; return; }
-                    if (key === "decoration:blur:enabled") root.blur = !!v;
+                    // With the saver on, Hyprland's blur is the saver's, not the user's
+                    if (key === "decoration:blur:enabled" && !Saver.on) root.blur = !!v;
                     if (!root.gameMode) root.saved = Object.assign({}, root.saved, { [key]: typeof v === "number" && (key.endsWith("enabled")) ? !!v : v });
                 } catch (e) {}
             }

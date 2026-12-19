@@ -39,18 +39,28 @@ Singleton {
 
     PwObjectTracker { objects: root.nodes }
 
+    // fuser scans every process, so run it only when a camera device is
+    // opened or closed (inotify); poll every 3 s only without inotifywait.
     Process {
         id: fuser
         command: ["sh", "-c", "fuser /dev/video* 2>/dev/null | grep -q '[0-9]'"]
         onExited: code => root.cameraDevice = code === 0
     }
+    Process {
+        id: camWatch
+        running: true
+        command: ["sh", "-c", "command -v inotifywait >/dev/null && ls /dev/video* >/dev/null 2>&1 && exec inotifywait -m -q -e open -e close /dev/video*"]
+        stdout: SplitParser { onRead: camCheck.restart() }
+    }
+    Timer { id: camCheck; interval: 300; onTriggered: fuser.running = true }
     Timer {
         interval: 3000
-        running: true
+        running: !camWatch.running
         repeat: true
         triggeredOnStart: true
         onTriggered: fuser.running = true
     }
+    Component.onCompleted: fuser.running = true
 
     IpcHandler {
         target: "privacy"

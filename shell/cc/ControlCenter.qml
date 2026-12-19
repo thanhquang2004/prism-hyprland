@@ -201,8 +201,17 @@ Scope {
                                 }
                                 Tile {
                                     width: tiles.tileW
+                                    icon: Icons.leaf
+                                    label: "Battery saver"
+                                    sublabel: Saver.on ? Saver.names[Saver.level] : ""
+                                    active: Saver.on
+                                    onToggled: Saver.cycle()
+                                }
+                                Tile {
+                                    width: tiles.tileW
                                     icon: Icons.blur
                                     label: "Blur"
+                                    sublabel: Saver.on && Hypr.blur ? "Paused by saver" : ""
                                     active: Hypr.blur && !Hypr.gameMode
                                     onToggled: Hypr.setBlur(!Hypr.blur)
                                 }

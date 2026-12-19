@@ -65,6 +65,7 @@ Singleton {
     readonly property string nightLight: "\u{F059B}"
     readonly property string darkMode: "\u{F050E}"
     readonly property string gamepad: "\u{F0297}"
+    readonly property string leaf: "\u{F032A}"
     readonly property string blur: "\u{F00B5}"
     readonly property string layout: "\u{F0574}"
     readonly property string screenshot: "\u{F0E51}"

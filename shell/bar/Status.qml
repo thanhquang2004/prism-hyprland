@@ -71,6 +71,6 @@ Row {
         readonly property bool charging: root.battery && root.battery.state === UPowerDeviceState.Charging
         icon: charging ? "󰂄" : pct > 0.9 ? "󰁹" : pct > 0.7 ? "󰂀" : pct > 0.5 ? "󰁾" : pct > 0.3 ? "󰁼" : pct > 0.15 ? "󰁺" : "󰂎"
         label: Math.round(pct * 100) + "%"
-        tint: (!charging && pct <= 0.15) ? Theme.warn : Theme.text
+        tint: (!charging && pct <= 0.15) ? Theme.warn : Saver.on ? Theme.accent : Theme.text
     }
 }
