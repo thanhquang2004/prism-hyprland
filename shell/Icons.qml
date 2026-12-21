@@ -53,6 +53,7 @@ Singleton {
     readonly property string camera: "\u{F05A0}"
     readonly property string share: "\u{F0118}"
     readonly property string brightness: "\u{F00E0}"
+    readonly property string zoom: "\u{F0349}"
 
     // Control center
     readonly property string wifi: "\u{F05A9}"

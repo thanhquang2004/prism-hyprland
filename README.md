@@ -14,7 +14,8 @@ A personal Hyprland desktop built with [Quickshell](https://quickshell.org): fro
 
 - **Bar**: one floating glass bar per screen, adapted to the screen's shape (portrait / 16:10 / wide); workspaces with app glyphs, clock with seconds and now-playing, tray, privacy indicator (mic / camera / screen share), hides over fullscreen windows.
 - **Notifications**: Prism is the notification daemon: popups, a panel grouped by app with actions, Do Not Disturb.
-- **Control center**: Wi-Fi, Bluetooth and sound pages, quick toggles (night light, dark mode, airplane, game mode, blur, layout), volume / mic / brightness sliders.
+- **Control center**: Wi-Fi, Bluetooth and sound pages, quick toggles (night light, dark mode, airplane, game mode, battery saver, blur, layout), volume / mic / brightness / cursor zoom sliders.
+- **Cursor zoom** 100-400%: control center slider (click the icon to reset), `Super+Alt+scroll`, 4-finger swipe up/down, `Super+Alt+0` to reset.
 - **OSD** for volume, mic and brightness; **power menu** with a countdown.
 - **Battery saver** with two levels (control center tile, `Super+Alt+B`): *balanced* turns off blur and the focus glow, drops the clock's seconds and stills the equalizer; *max* also stops animations and wobble, switches to the power-saver profile and dims the screen to 40%.
 - **Theme**: "Smoke" (dark) and "Milky" (light) glass, switching with night light; accent color taken from the wallpaper.

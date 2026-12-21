@@ -9,6 +9,7 @@ Item {
     property real value: 0               // 0..1
     property bool muted: false
     property bool showDetail: false
+    property string label: ""            // replaces the percentage when set
     signal moved(real v)
     signal iconClicked()
     signal detail()
@@ -74,7 +75,7 @@ Item {
         anchors { right: more.left; rightMargin: 4; verticalCenter: parent.verticalCenter }
         width: 40
         horizontalAlignment: Text.AlignRight
-        text: Math.round(root.value * 100) + "%"
+        text: root.label !== "" ? root.label : Math.round(root.value * 100) + "%"
         color: Theme.textDim
         font { family: Theme.font; pixelSize: 12; styleName: "Medium"; features: { "tnum": 1 } }
     }

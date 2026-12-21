@@ -214,8 +214,10 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 hl.gesture({ fingers = 3, direction = "up", action = function() hl.exec_cmd(scripts .. "/OverviewToggle.sh") end })
 -- Prism: three fingers down opens the control center on the focused screen
 hl.gesture({ fingers = 3, direction = "down", action = function() hl.exec_cmd(qsPrism:gsub("^quickshell", "quickshell ipc") .. " call cc toggle") end })
-hl.gesture({ fingers = 4, direction = "up",   action = "cursor_zoom", zoom_level = 1.5, mode = "mult" })
-hl.gesture({ fingers = 4, direction = "down", action = "cursor_zoom", zoom_level = 0.667, mode = "mult" })
+-- 4 fingers: cursor zoom through prism_zoom (keybinds.lua), so the binds and
+-- the control center slider always see the real level
+hl.gesture({ fingers = 4, direction = "up",   action = function() prism_zoom_by(1.5) end })
+hl.gesture({ fingers = 4, direction = "down", action = function() prism_zoom_by(1 / 1.5) end })
 
 ---------------------------------------------------------------- drop-down terminal
 

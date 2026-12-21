@@ -9,8 +9,8 @@ import "power"
 // Prism: one floating bar per screen. Each bar reads its own screen's
 // geometry, so new or rotated monitors adapt without config changes.
 ShellRoot {
-    // Create the Hypr singleton up front so its IPC (keybinds) is always there
-    Component.onCompleted: Hypr.refresh()
+    // Create the Hypr and Zoom singletons up front so their IPC is always there
+    Component.onCompleted: { Hypr.refresh(); Zoom.refresh(); }
 
     Variants {
         model: Quickshell.screens

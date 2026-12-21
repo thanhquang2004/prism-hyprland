@@ -7,13 +7,23 @@ local mainMod     = "SUPER"
 local scripts     = os.getenv("HOME") .. "/.config/hypr/scripts"
 local userScripts = os.getenv("HOME") .. "/.config/hypr/UserScripts"
 
--- Cursor zoom (replaces the old `hyprctl keyword cursor:zoom_factor` one-liners)
-local function zoom(factor)
-    return function()
-        local cur = tonumber(hl.get_config("cursor.zoom_factor")) or 1
-        if cur < 1 then cur = 1 end
-        hl.config({ cursor = { zoom_factor = math.max(1, cur * factor) } })
+-- Cursor zoom: one level for the binds, the 4-finger gestures and Prism's
+-- control center slider (hyprctl eval 'prism_zoom(2)'). Setting a level equal
+-- to the config value is a no-op in Hyprland, so nudge it first: that also
+-- undoes a zoom the config does not know about.
+PRISM_ZOOM_MAX = 4
+function prism_zoom(level)
+    level = math.max(1, math.min(PRISM_ZOOM_MAX, level))
+    if tonumber(hl.get_config("cursor.zoom_factor")) == level then
+        hl.config({ cursor = { zoom_factor = level + 0.001 } })
     end
+    hl.config({ cursor = { zoom_factor = level } })
+end
+function prism_zoom_by(factor)
+    prism_zoom((tonumber(hl.get_config("cursor.zoom_factor")) or 1) * factor)
+end
+local function zoom(factor)
+    return function() prism_zoom_by(factor) end
 end
 
 ------------------------------------------------------------
@@ -45,6 +55,7 @@ hl.bind(mainMod .. " + SHIFT + Return", function()
 end, { description = "DropDown terminal" })
 hl.bind(mainMod .. " + ALT + mouse_down", zoom(2.0), { description = "zoom in" })
 hl.bind(mainMod .. " + ALT + mouse_up", zoom(0.5), { description = "zoom out" })
+hl.bind(mainMod .. " + ALT + 0", function() prism_zoom(1) end, { description = "reset zoom" })
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(scripts .. "/Hyprsunset.sh toggle"), { description = "toggle night light" })
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(userScripts .. "/RofiBeats.sh"), { description = "online music" })
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(userScripts .. "/WallpaperSelect.sh"), { description = "select wallpaper" })

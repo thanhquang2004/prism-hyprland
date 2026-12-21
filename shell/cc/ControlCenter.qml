@@ -267,6 +267,17 @@ Scope {
                                     showDetail: false
                                     onMoved: v => { Osd.brightness = v; Osd.setBrightness(v); }
                                 }
+                                // Cursor zoom, 100%-400%; the icon resets it
+                                Slider {
+                                    width: parent.width
+                                    icon: Icons.zoom
+                                    value: (Zoom.level - 1) / (Zoom.max - 1)
+                                    muted: Zoom.level <= 1.001
+                                    label: Math.round(Zoom.level * 100) + "%"
+                                    onMoved: v => Zoom.set(1 + v * (Zoom.max - 1))
+                                    onIconClicked: Zoom.set(1)
+                                    Component.onCompleted: Zoom.refresh()
+                                }
                             }
 
                             // Footer
